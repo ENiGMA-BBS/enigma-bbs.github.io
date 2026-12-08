@@ -76,6 +76,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>“My messages” no longer reads every message.</strong> Listing the messages addressed to the caller in every area (<code dir="auto">my_messages</code>, and any <code dir="auto">findMessages()</code> by addressee) compared each message’s addressee in turn, with no index on it, so the whole message table was read, bodies included. On a 300,000-message base that took about 15 seconds without the base in cache and about a second with it, and the whole board waited meanwhile: every node, the web server and the mailers. A new index on the addressee (<code dir="auto">message_by_to_user_name_index</code>, case-insensitive like the search itself, built at the next start, once: under a second for that base, plus the time to read it, and about 4 MB) now answers it in a few milliseconds. The results are unchanged.</p>
+</li>
+<li>
 <p><strong>NNTP closes a connection idle for 10 minutes</strong>. A connection that has sent nothing and taken nothing for <code dir="auto">contentServers.nntp.idleTimeoutSeconds</code> (600 by default; 180 to 2147483, RFC 3977 asks for at least 3 minutes; <code dir="auto">0</code> turns this off) is closed and logged at info, as is one that has taken nothing of a waiting reply for that long, whatever it sends. NNTPS connections that do not complete the TLS handshake within 30 seconds are closed. No action needed.</p>
 </li>
 <li>
