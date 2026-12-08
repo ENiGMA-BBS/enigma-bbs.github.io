@@ -76,6 +76,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A relayed echomail message keeps one tear line and one origin</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1285">#1285</a>). A message relayed onward from a <code dir="auto">relay: true</code> area went out with the tear line and origin it arrived with, followed by ENiGMA½’s own, so a downstream tosser took ENiGMA½’s origin as the message’s. A relayed message now keeps its original tear line and origin as its only trailer and ENiGMA½ adds none, nor does it stamp ours on a message that arrived without one. SEEN-BY and PATH are updated as before, and mail written on this system is unchanged. The stored message is not changed.</p>
+</li>
+<li>
 <p><strong>An SSH 2FA login that fails after the second factor returns to the pre-login theme</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1277">#1277</a>). When recording a 2FA login over SSH failed after the one-time password checked out, the caller was put back on the terminal emulation’s default theme (<code dir="auto">theme.default</code>) instead of <code dir="auto">theme.preLogin</code>: on SSH the login runs before the connection has its pre-login theme, so there was no theme to put back. The caller now gets back the pre-login theme the connection was given, the same random pick when it is <code dir="auto">*</code>. Boards where <code dir="auto">theme.preLogin</code> and <code dir="auto">theme.default</code> are the same see no difference. No action needed.</p>
 </li>
 <li>
