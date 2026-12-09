@@ -76,6 +76,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong><code dir="auto">mise.toml</code> now only sets the Node.js version</strong>. The <code dir="auto">mise.toml</code> in the install directory also set <code dir="auto">NODE_ENV=production</code>, asked for a separate Python and created a Python <code dir="auto">.venv</code> there. Nothing ENiGMA½ runs needs those, and they made mise ask you to <code dir="auto">mise trust</code> the file (recent mise would instead apply them without asking). It now holds only <code dir="auto">node = "22"</code>. If you use mise in your install directory, <code dir="auto">npm ci</code> there now installs devDependencies too, as it does without mise and in Docker; ENiGMA½ itself behaves the same. To keep the old behaviour, put your own settings in a <code dir="auto">mise.local.toml</code> next to it (git ignores that file), or run <code dir="auto">npm ci --omit=dev</code>. <code dir="auto">autoexec.sh</code> still checks the Node.js version from <code dir="auto">mise.toml</code>, but no longer refuses to start when there is no <code dir="auto">python</code> on your <code dir="auto">PATH</code> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1328">#1328</a>): ENiGMA½ needs Python only when <code dir="auto">npm ci</code> compiles a native module, not to run. No action needed.</p>
+</li>
+<li>
 <p><strong><code dir="auto">oputil.js config new</code> exits with status 0 when it is done</strong>. After writing the new configuration (or when you answered no to creating one), the command ended with exit status 1 on Windows, and on Linux it could end with SIGINT (status 130), so a script that checked the status took a good run as a failure. It now exits with 0. The configuration it writes is unchanged. No action needed.</p>
 </li>
 <li>
