@@ -76,6 +76,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong><code dir="auto">oputil.js config new</code> exits with status 0 when it is done</strong>. After writing the new configuration (or when you answered no to creating one), the command ended with exit status 1 on Windows, and on Linux it could end with SIGINT (status 130), so a script that checked the status took a good run as a failure. It now exits with 0. The configuration it writes is unchanged. No action needed.</p>
+</li>
+<li>
 <p><strong>SSH sends each packet at once (TCP_NODELAY)</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1323">#1323</a>). The SSH library ENiGMA½ uses has an optional native crypto addon. It does not build on Node.js 26, and it can be missing on other versions where it failed to compile (for example on Windows without build tools). Without it, each SSH packet is written in several pieces, and the operating system can hold the later pieces back until the caller’s side acknowledges the first, which a client may delay by up to about 40 ms. In a test harness that showed as replies arriving about 40 ms late; in ENiGMA½’s own menus the effect was not measurable. The SSH server now sends each piece at once, as OpenSSH does for interactive sessions. SSH with the addon, telnet and WebSocket are unchanged. No action needed.</p>
 </li>
 <li>
