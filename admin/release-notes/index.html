@@ -76,6 +76,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>An achievement earned by logging in shows its date in the user’s theme format</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1326">#1326</a>). The notice for an achievement earned at login (login count, login streak, account age) formatted its date and time with the board’s <code dir="auto">theme.dateTimeFormat.short</code>, or on telnet with the pre-login theme’s, even when the user’s theme sets its own <code dir="auto">customization.defaults.dateTimeFormat.short</code>. It now uses the user’s theme, as achievements earned later in a session do. No action needed. Thanks to baconlive for the fix.</p>
+</li>
+<li>
 <p><strong>Hot reload picks up edited includes and removed keys</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/pull/1331">#1331</a>). When <code dir="auto">menu.hjson</code>, a file it <code dir="auto">includes</code>, a theme’s <code dir="auto">theme.hjson</code> or <code dir="auto">achievements.hjson</code> changed, ENiGMA½ logged that it had reloaded it, but a value changed in an included file, or a key removed from any of these files, kept its old value until a restart (a change to the main file itself did apply). Each reload now starts afresh, so every change applies at once. <code dir="auto">config.hjson</code> was not affected. No action needed. Thanks to baconlive for the fix.</p>
 </li>
 <li>
