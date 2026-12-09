@@ -76,6 +76,15 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>SSH sends each packet at once (TCP_NODELAY)</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1323">#1323</a>). The SSH library ENiGMA½ uses has an optional native crypto addon. It does not build on Node.js 26, and it can be missing on other versions where it failed to compile (for example on Windows without build tools). Without it, each SSH packet is written in several pieces, and the operating system can hold the later pieces back until the caller’s side acknowledges the first, which a client may delay by up to about 40 ms. In a test harness that showed as replies arriving about 40 ms late; in ENiGMA½’s own menus the effect was not measurable. The SSH server now sends each piece at once, as OpenSSH does for interactive sessions. SSH with the addon, telnet and WebSocket are unchanged. No action needed.</p>
+</li>
+<li>
+<p><strong><code dir="auto">oputil.js config new</code> sees a read-only <code dir="auto">config.hjson</code> on Node.js 26</strong>. Before asking anything, it checks whether a config file is already there and can be replaced. On Node.js 26 that check only looked at whether the file existed, so a read-only file was taken as writable; Node.js 24 also printed a deprecation warning. A read-only file is now reported as <code dir="auto">cannot be written to</code>, as on Node.js 22, and so is a file the check fails on for another reason (a read-only file system, say), where the command used to stop without a word. No action needed.</p>
+</li>
+<li>
+<p><strong>No deprecation warning from the password reset and 2FA registration pages on Node.js 24 and 26</strong>. Opening a password reset link or a 2FA (OTP) registration link printed a <code dir="auto">DEP0169</code> <code dir="auto">url.parse()</code> deprecation warning to the console on Node.js 24 and later. These pages now read the link’s parameters with the standard URL parser, with the same results. No action needed.</p>
+</li>
+<li>
 <p><strong>Installing on Node.js 26 needs no compiler</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1322">#1322</a>). <code dir="auto">better-sqlite3</code> is updated from 12.9.0 to 12.11.1, which has prebuilt binaries for Node.js 26, the current LTS. 0.7.0’s version had none, so on Node.js 26 <code dir="auto">npm ci</code> had to compile it: on Windows that needed Python and the Visual Studio C++ build tools, and without them ENiGMA½ stopped at startup with “Could not locate the bindings file”. <code dir="auto">npm ci</code> now downloads a prebuilt binary on Node.js 22, 24 and 26 for 64-bit Windows and macOS (x64 and ARM64) and Linux (x64, ARM64 and 32-bit ARM), so a Windows install needs only Node.js. Linux still needs a compiler for <code dir="auto">node-pty</code>, as before. SQLite goes from 3.53.0 to 3.53.2; existing databases are used as they are. No action needed beyond the <code dir="auto">npm ci</code> every upgrade runs.</p>
 </li>
 <li>
