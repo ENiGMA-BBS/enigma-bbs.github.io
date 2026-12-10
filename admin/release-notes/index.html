@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A user with no email address stored can set one</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/pull/1339">#1339</a>). Saving the email address from the user config form compared the new address with the stored one, and threw when there was none (an account created with <code dir="auto">oputil</code>, by an import or by a mod): the error left the form’s validator and dropped the connection as soon as the form was submitted, so that user could never set an address, nor enable two-factor authentication, which mails its registration link. A missing address is now read as empty. No action needed. Thanks to baconlive for the fix.</p>
+</li>
+<li>
 <p><strong>An achievement earned by logging in shows its date in the user’s theme format</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1326">#1326</a>). The notice for an achievement earned at login (login count, login streak, account age) formatted its date and time with the board’s <code dir="auto">theme.dateTimeFormat.short</code>, or on telnet with the pre-login theme’s, even when the user’s theme sets its own <code dir="auto">customization.defaults.dateTimeFormat.short</code>. It now uses the user’s theme, as achievements earned later in a session do. No action needed. Thanks to baconlive for the fix.</p>
 </li>
 <li>
