@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A footer whose art fails to load no longer blanks the old footer’s labels</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1275">#1275</a>). When the full screen editor switched footers, it erased the footer row before loading the new footer’s art. If that art failed to load, the previous footer got its keys and views back, but its static art stayed blank (on the stock theme, labels such as <code dir="auto">ESC : menu</code>). The row is now erased only once the new art has loaded, so a failure leaves the old footer on screen as it was. No action needed. Thanks to Sibi-ai167 for the fix.</p>
+</li>
+<li>
 <p><strong>The cursor stays on the text while it moves left through a colour code in sysop chat’s input line</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1056">#1056</a>). A <code dir="auto">|##</code> code in the input line is drawn as its colour and takes no columns, but the cursor placed after each Left press counted the part of the code before the cursor (<code dir="auto">|0</code> of <code dir="auto">|07</code>) as text: with the cursor inside the code it jumped right, over the next character, and came back at the next press. The cursor now sits where the code starts, as the single-line editor places it for the same text, and a code still being typed, which is drawn as typed, is measured as before. No action needed. Thanks to stan270 for the fix.</p>
 </li>
 <li>
