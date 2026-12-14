@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>Quoting plain text keeps more of the message, and keeps art as it is</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1273">#1273</a>). When replying in the full screen editor, text with accented letters (<code dir="auto">Café</code>, <code dir="auto">Über</code>) is rewrapped with the rest of its paragraph instead of being cut at the quote width, and so is text in scripts with combining marks, such as Thai, and text with emoji sequences. Box-drawn art and separator lines (<code dir="auto">┌──┐</code>, <code dir="auto">────</code>) stay on lines of their own instead of being joined into the text around them. A long indented line wraps, its indent repeated on each line, instead of being cut. A long art or column line is still cut to fit, but by what shows on screen: colour codes take no room and are never split, and neither is a wide character. No action needed.</p>
+</li>
+<li>
 <p><strong>The one-time password library is updated to otplib 13.</strong> Two-factor codes, secrets, QR codes and <code dir="auto">otpauth://</code> addresses are the same as before for every OTP type, so authenticators already enrolled keep working and nothing stored changes. No action needed. Codes are now compared in constant time, and a Google Authenticator secret with characters that are not base32 (which the board never makes) matches no code.</p>
 </li>
 <li>
