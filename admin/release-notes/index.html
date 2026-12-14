@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>Word wrapped text fills each line, with no line of just a space</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1374">#1374</a>). Wrapping counted the space after each word against the width, so a word that filled a line exactly left the space after it on a line of its own, text that would have fit exactly was wrapped a word early, and wrapped lines ended in a space. The space where a line breaks is now dropped instead; spaces between words on a line, and an indent at the start of the text, are kept as they are. This shows in quoted replies (ActivityPub ones too), MRC chat, the WFC task details, text views given pipe-coded text, short file descriptions read by an info tool and Gopher message text. A non-breaking space, an em space and a few other Unicode spaces were dropped from wrapped text altogether; they are now kept. No action needed.</p>
+</li>
+<li>
 <p><strong>Quoting plain text keeps more of the message, and keeps art as it is</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1273">#1273</a>). When replying in the full screen editor, text with accented letters (<code dir="auto">Café</code>, <code dir="auto">Über</code>) is rewrapped with the rest of its paragraph instead of being cut at the quote width, and so is text in scripts with combining marks, such as Thai, and text with emoji sequences. Box-drawn art and separator lines (<code dir="auto">┌──┐</code>, <code dir="auto">────</code>) stay on lines of their own instead of being joined into the text around them. A long indented line wraps, its indent repeated on each line, instead of being cut. A long art or column line is still cut to fit, but by what shows on screen: colour codes take no room and are never split, and neither is a wide character. No action needed.</p>
 </li>
 <li>
