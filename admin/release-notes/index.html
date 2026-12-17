@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong><code dir="auto">oputil fb rm</code> carries on past an entry that fails</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1131">#1131</a>). Removing several files stopped at the first one that failed and left the rest. With <code dir="auto">--phys-file</code>, a file already gone from disk was such a failure, although its entry had been removed. A missing file now counts as removed, every entry is tried, and a last line says how many were removed and how many failed. The exit code is still non-zero if any failed. No action needed. Thanks to RdvnUmt for the fix.</p>
+</li>
+<li>
 <p><strong>A file description of several lines from an info tool keeps its line breaks</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1376">#1376</a>). When the short description tool for a file type (<code dir="auto">shortDescUtil</code>) printed more than one line, the lines were joined with nothing between them, so the last word of one ran into the first word of the next. Each line is now wrapped on its own. Files already in the file base keep the description they have. No action needed. Thanks to RdvnUmt for the fix.</p>
 </li>
 <li>
