@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A file description of several lines from an info tool keeps its line breaks</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1376">#1376</a>). When the short description tool for a file type (<code dir="auto">shortDescUtil</code>) printed more than one line, the lines were joined with nothing between them, so the last word of one ran into the first word of the next. Each line is now wrapped on its own. Files already in the file base keep the description they have. No action needed. Thanks to RdvnUmt for the fix.</p>
+</li>
+<li>
 <p><strong>Word wrapped text no longer breaks at a no-break space</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1378">#1378</a>). A no-break space (CP437 <code dir="auto">0xFF</code>), a figure space and a narrow no-break space were places where a line could break, so text they keep together, such as <code dir="auto">10 km</code> or <code dir="auto">Mr. Smith</code>, could be split across two lines. They are now wrapped as part of the word; a word wider than the line is still broken to fit. At the end of the text they are kept only if they fit, like any other space (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1383">#1383</a>). No action needed. Thanks to RdvnUmt for the fix.</p>
 </li>
 <li>
