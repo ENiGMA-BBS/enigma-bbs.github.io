@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>Quitting a v86 door returns to the menu as soon as FreeDOS powers off</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1389">#1389</a>). A caller who quit from inside the door waited about 10 more seconds on a frozen screen after <code dir="auto">FDAPM POWEROFF</code>, because the powered-off guest was only noticed by checking every 5 seconds. ENiGMA½ now acts on the halt at once; the check stays as a fallback. <code dir="auto">FDAPM POWEROFF</code> itself still spends about 10 seconds spinning down disks before it powers off; <code dir="auto">FDAPM PUREOFF</code> skips that, and the v86 docs and the doors template now use it. To get the shorter wait, change <code dir="auto">FDAPM POWEROFF</code> to <code dir="auto">FDAPM PUREOFF</code> in your image’s <code dir="auto">AUTOEXEC.BAT</code> or <code dir="auto">FDAUTO.BAT</code> (or in a <code dir="auto">runBatch</code>). Optional. Thanks to Panxatony for the report.</p>
+</li>
+<li>
 <p><strong>Hanging up during a message body upload no longer leaves temporary files behind</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1205">#1205</a>). The full screen editor removes the receive directory once the transfer stops. No action needed. Thanks to khoipn21 for the fix.</p>
 </li>
 <li>
