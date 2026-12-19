@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>The Z-Machine door shows accented text correctly on CP437 terminals</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1391">#1391</a>). Game text, the More prompt and the loading line were always sent as UTF-8, so a German game’s “Hölle” arrived on SyncTERM or NetRunner as “H├╢lle”. They are now sent in the caller’s own encoding; UTF-8, PETSCII and ATASCII callers see exactly what they did before. No action needed. Thanks to MiDrei for the report.</p>
+</li>
+<li>
 <p><strong>Doors get the bytes a caller types, unchanged</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1398">#1398</a>). When a key above ASCII arrived on its own, as a CP437 umlaut typed on SyncTERM or NetRunner does, ENiGMA½’s key decoder changed it in place before a door read it: “ö” (<code dir="auto">0x94</code>) reached a DOS, Amiga or v86 door as a control character (<code dir="auto">0x14</code>), and a UTF-8 character split across two packets as two ASCII letters. Doors now receive exactly what was sent; menus read keys as before. No action needed. Thanks to MiDrei for the report that led to it.</p>
 </li>
 <li>
