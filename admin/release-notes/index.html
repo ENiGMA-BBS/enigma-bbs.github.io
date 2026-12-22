@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>An FTN message with a <code dir="auto">TZUTC</code> kludge is stored at the time it was written</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1315">#1315</a>). The packed date is the writer’s own clock and <code dir="auto">TZUTC</code> names its zone, but the date was read in the board’s zone and then moved, so the stored time was off by the difference between the two: a reply from a hub in UTC+11 showed up ten hours late on a board in UTC+1, ahead of the NetMail that asked for it. Every board whose zone differs from the writer’s was affected, a board running in UTC included. Messages tossed from now on get the right time; those already stored keep theirs. The UUID of such a message is now built from the date as written, so it no longer depends on the board’s zone; an older message without a <code dir="auto">MSGID</code> that arrives again, in a rescan for example, may be stored a second time. No action needed. Thanks to baconlive for the fix.</p>
+</li>
+<li>
 <p><strong>The web server rate limiter stops unbounded key growth and repeat log lines</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1230">#1230</a>). The rate limiter kept a bucket for every client address and limit key until the next sweep, so clients rotating addresses could grow memory between sweeps. It now tracks at most 10,000 keys, evicting the least recently seen first. A client that keeps making refused requests is now logged a few times per window at most, instead of once per request. No action needed. Thanks to BalderSKY for the fix.</p>
 </li>
 <li>
