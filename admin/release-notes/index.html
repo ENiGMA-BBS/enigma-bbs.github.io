@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>The web server rate limiter stops unbounded key growth and repeat log lines</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1230">#1230</a>). The rate limiter kept a bucket for every client address and limit key until the next sweep, so clients rotating addresses could grow memory between sweeps. It now tracks at most 10,000 keys, evicting the least recently seen first. A client that keeps making refused requests is now logged a few times per window at most, instead of once per request. No action needed. Thanks to BalderSKY for the fix.</p>
+</li>
+<li>
 <p><strong>The Z-Machine door shows each command only once</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1397">#1397</a>). Callers still see what they type as they type it, but pressing Enter no longer prints a second copy in cyan. No action needed.</p>
 </li>
 <li>
