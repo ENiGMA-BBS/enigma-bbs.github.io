@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A slow ActivityPub actor search no longer draws over the search page</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1154">#1154</a>). When a caller opened an actor and pressed Escape before the follower counts or follow status had arrived, the actor’s details were written over the search page once they did. They are now dropped if the actor page is no longer the one shown. No action needed. Thanks to kvnloo for the fix.</p>
+</li>
+<li>
 <p><strong>MRC Tab completion works on a nearly full input line</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1035">#1035</a>). A completion that did not fit was cut off, and the next Tab started again from the cut text instead of moving to the next nick. Tab now offers only the nicks that fit. No action needed. Thanks to Kernel-Hunter for the fix.</p>
 </li>
 <li>
