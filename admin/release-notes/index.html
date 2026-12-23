@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A scrolled sysop chat line keeps its colour</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1055">#1055</a>). Once the pipe colour code had scrolled out of an input field on the left, the rest of the line was drawn in the default colour. The colour in effect at the left edge now carries into the visible part. No action needed. Thanks to Kernel-Hunter for the fix.</p>
+</li>
+<li>
 <p><strong>FTN import reads the <code dir="auto">CODEPAGE</code> kludge of an <code dir="auto">IBMPC</code> message</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1307">#1307</a>). A message marked <code dir="auto">CHRS: IBMPC 2</code> was always read as CP437, so one that also said <code dir="auto">CODEPAGE: 866</code> came out as the wrong letters. FTS-5003 says <code dir="auto">CODEPAGE</code> overrides <code dir="auto">IBMPC</code>, and import now follows it. Messages already stored do not change. No action needed. Thanks to Kernel-Hunter for the fix.</p>
 </li>
 <li>
