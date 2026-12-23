@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>REST API uploads keep their description and refuse duplicates</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1130">#1130</a>). The <code dir="auto">desc</code> field of a <code dir="auto">POST</code> upload was dropped, and the same file could be uploaded again and again. The description now replaces the one from the archive or file name (terminal control sequences are removed and it is cut at 4096 characters), and a file already on the board is answered with <code dir="auto">409 Conflict</code>. If your client relied on uploading the same file twice, it will now get the 409. Thanks to Kernel-Hunter for the fix.</p>
+</li>
+<li>
 <p><strong>The Z-Machine door runs <code dir="auto">.zblorb</code> games directly</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1396">#1396</a>). Point <code dir="auto">game_path</code> at the Blorb file instead of extracting the story by hand. The door reads the Z-code inside it (versions 3, 4, 5 or 8). Existing game paths need no changes. Thanks to khoipn21 for the fix.</p>
 </li>
 <li>
