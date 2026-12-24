@@ -77,6 +77,12 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>NNTP overviews of a large area no longer load every message first</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1301">#1301</a>). <code dir="auto">XOVER</code>, <code dir="auto">XHDR</code> and <code dir="auto">LISTGROUP</code> loaded and prepared all messages in the range before the first line was sent, holding them all in memory and other callers up. Messages are now read one at a time as the reply goes out. One that was deleted meanwhile is left out instead of failing the reply. No action needed. Thanks to jeevanparajuli856 for the fix.</p>
+</li>
+<li>
+<p><strong>The ActivityPub images page types into the right field when opened again</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1153">#1153</a>). On a second visit to the images page of the ActivityPub settings, both the image URL and the icon URL looked focused, and keys went to the field you had left from. Only the image URL has focus now. No action needed. Thanks to Kernel-Hunter for the fix.</p>
+</li>
+<li>
 <p><strong>A scrolled sysop chat line keeps its colour</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1055">#1055</a>). Once the pipe colour code had scrolled out of an input field on the left, the rest of the line was drawn in the default colour. The colour in effect at the left edge now carries into the visible part. No action needed. Thanks to Kernel-Hunter for the fix.</p>
 </li>
 <li>
