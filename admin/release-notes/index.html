@@ -77,6 +77,15 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>The password reset and 2FA pages are no longer cut short by non-ASCII text</strong>. The web server sent the number of characters as the <code dir="auto">Content-Length</code>, so each <code dir="auto">é</code> or <code dir="auto">½</code> in the template or the board name cost bytes at the end of the page. No action needed. Thanks to monlex13 for the fix.</p>
+</li>
+<li>
+<p><strong>A login set aside after its password checked out no longer leaves the connection logged in</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1429">#1429</a>). If the login that took over then failed, the connection could stay logged in as the first user, with no login recorded. A one-time password could also complete a login that the rest of the board was never told about. The first login’s user is now cleared, and its one-time password is refused. The stock menus don’t reach this. No action needed. Thanks to akzarma for the fix.</p>
+</li>
+<li>
+<p><strong>BinkP file requests for a magic name with wildcards work on Windows.</strong> The backslashes of a Windows path were read as escapes, so a magic path such as <code dir="auto">C:\nodelists\NODELIST.*</code> never matched a file. Other platforms are unchanged. Thanks to zerosquaredio for the fix.</p>
+</li>
+<li>
 <p><strong>MRC chat shows pipes as other MRC clients do</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1062">#1062</a>). <code dir="auto">||</code> was read as ENiGMA½’s escape for one pipe, so a caller elsewhere typing <code dir="auto">a || b</code> showed up as <code dir="auto">a | b</code>, and a <code dir="auto">/rainbow</code> word ending in <code dir="auto">|</code> was followed by a stray <code dir="auto">00</code>. In the chat log only <code dir="auto">|00</code> to <code dir="auto">|99</code> are codes now. No action needed. Thanks to jeevanparajuli856 for the fix.</p>
 </li>
 <li>
