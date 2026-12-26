@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>The email library is updated to nodemailer 10.6.11.</strong> This takes in the upstream fixes since 10.1.4, several of them to how email addresses are parsed. Email sent by the board (password resets, notifications) works as before. No action needed.</p>
+</li>
+<li>
 <p><strong>The password reset and 2FA pages are no longer cut short by non-ASCII text</strong>. The web server sent the number of characters as the <code dir="auto">Content-Length</code>, so each <code dir="auto">é</code> or <code dir="auto">½</code> in the template or the board name cost bytes at the end of the page. No action needed. Thanks to monlex13 for the fix.</p>
 </li>
 <li>
