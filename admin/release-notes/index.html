@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A long FTN import is no longer joined by a second one</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1102">#1102</a>). After 5 minutes the import watchdog gave up waiting, and the next trigger or scheduled run started another toss over the same inbound directories while the first was still running. It now only logs that the import is still running, and the next one waits for it to end. No action needed. Thanks to enezmeric for the fix.</p>
+</li>
+<li>
 <p><strong>The email library is updated to nodemailer 10.6.11.</strong> This takes in the upstream fixes since 10.1.4, several of them to how email addresses are parsed. Email sent by the board (password resets, notifications) works as before. No action needed.</p>
 </li>
 <li>
