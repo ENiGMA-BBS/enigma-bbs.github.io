@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>An archive that makes the archiver ask a question (such as a password-protected ZIP) no longer leaves an import or upload waiting forever.</strong> Nobody can answer an archiver, so one that stopped to ask held up that FTN bundle import or upload for good. A run that prints nothing for 10 minutes, or takes over 2 hours, is now stopped and fails, with a warning in the log. The default <code dir="auto">InfoZip</code> and <code dir="auto">7Zip</code> archivers also pass a stand-in password, so an encrypted archive fails at once instead of asking. No action needed. If your <code dir="auto">config.hjson</code> gives <code dir="auto">unzip</code> or <code dir="auto">7za</code> its own <code dir="auto">args</code>, you can add <code dir="auto">-P no-password</code> (<code dir="auto">unzip</code>) or <code dir="auto">-pno-password</code> (<code dir="auto">7za</code>) for the same; see <a href="/configuration/archivers/">Archivers</a>.</p>
+</li>
+<li>
 <p><strong>DoorParty can send a password other than the user name</strong>. The <code dir="auto">door_party</code> module sent each user’s name as the rlogin client-user-name, which DoorParty reads as the user’s DoorParty password. The new <code dir="auto">userPassword</code> option sends a value of your own instead, so a board moving from another BBS can keep its users’ DoorParty accounts. Without it nothing changes. See <a href="/doors/door-servers/">Door Servers</a>. No action needed. Thanks to baconlive for this.</p>
 </li>
 <li>
