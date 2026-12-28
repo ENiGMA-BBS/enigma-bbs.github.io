@@ -116,6 +116,9 @@
 <p><strong>A scrolled sysop chat line keeps its colour</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1055">#1055</a>). Once the pipe colour code had scrolled out of an input field on the left, the rest of the line was drawn in the default colour. The colour in effect at the left edge now carries into the visible part. No action needed. Thanks to Kernel-Hunter for the fix.</p>
 </li>
 <li>
+<p><strong>A file replaced by a TIC is dequeued from every outbound flavour the mailer sends from</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1046">#1046</a>). When a TIC’s <code dir="auto">Replaces</code> or <code dir="auto">oputil fb hatch --replaces</code> superseded a file, only the flow file of the downlink’s current <code dir="auto">exportType</code> was cleaned. A copy queued before <code dir="auto">exportType</code> was changed stayed queued with its old TIC, and pointed at a missing file when the replacement had another name. The <code dir="auto">.ilo</code>, <code dir="auto">.clo</code>, <code dir="auto">.dlo</code>, <code dir="auto">.flo</code> and <code dir="auto">.hlo</code> files are now all checked. References left behind before this change are not cleaned up; <code dir="auto">oputil bso prune ADDRESS --yes</code> removes those whose file is gone. Thanks to jmedina28 for the fix.</p>
+</li>
+<li>
 <p><strong>FTN import reads the <code dir="auto">CODEPAGE</code> kludge of an <code dir="auto">IBMPC</code> message</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1307">#1307</a>). A message marked <code dir="auto">CHRS: IBMPC 2</code> was always read as CP437, so one that also said <code dir="auto">CODEPAGE: 866</code> came out as the wrong letters. FTS-5003 says <code dir="auto">CODEPAGE</code> overrides <code dir="auto">IBMPC</code>, and import now follows it. Messages already stored do not change. No action needed. Thanks to Kernel-Hunter for the fix.</p>
 </li>
 <li>
