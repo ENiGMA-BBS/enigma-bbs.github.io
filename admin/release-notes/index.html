@@ -77,6 +77,12 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>EchoMail sent in an area with a point among its uplinks no longer carries a SEEN-BY for a node that is not there.</strong> The point number of an uplink such as <code dir="auto">2:5020/1042.2</code> was read as a node, so every message exported or relayed in that area left with <code dir="auto">SEEN-BY 5020/2</code> as well, to every uplink of the area. A system that really has that address would then be skipped by whoever honours SEEN-BY. A point is now listed as its boss node. No action needed. Thanks to baconlive for the fix.</p>
+</li>
+<li>
+<p><strong>An EchoMail export scan makes one bundle per uplink, not one per area</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1077">#1077</a>). There are 36 bundle names per uplink per day, so a scan with new mail in more areas than that failed for the rest until the next day. Uplinks without an <code dir="auto">archiveType</code> still get separate packets, as before. No action needed. Thanks to jeevanparajuli856 for the fix.</p>
+</li>
+<li>
 <p><strong>An archive that makes the archiver ask a question (such as a password-protected ZIP) no longer leaves an import or upload waiting forever.</strong> Nobody can answer an archiver, so one that stopped to ask held up that FTN bundle import or upload for good. A run that prints nothing for 10 minutes, or takes over 2 hours, is now stopped and fails, with a warning in the log. The default <code dir="auto">InfoZip</code> and <code dir="auto">7Zip</code> archivers also pass a stand-in password, so an encrypted archive fails at once instead of asking. No action needed. If your <code dir="auto">config.hjson</code> gives <code dir="auto">unzip</code> or <code dir="auto">7za</code> its own <code dir="auto">args</code>, you can add <code dir="auto">-P no-password</code> (<code dir="auto">unzip</code>) or <code dir="auto">-pno-password</code> (<code dir="auto">7za</code>) for the same; see <a href="/configuration/archivers/">Archivers</a>.</p>
 </li>
 <li>
