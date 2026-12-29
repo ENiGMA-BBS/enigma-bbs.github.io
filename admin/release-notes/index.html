@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>Subjects, names and other user text are no longer read as tokens</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1268">#1268</a>). A <code dir="auto">{XX}</code> token or a pipe MCI code such as <code dir="auto">|UN</code> in a message subject, user name, file name, BBS list entry, rumor or ActivityPub name could be replaced when shown, so <code dir="auto">Hi {UN}</code> showed each reader their own name. Views and info formats now show them as written; pipe colour codes work as before. Node messages, page notices, sysop chat and string list items still expand pipe MCI codes. Tokens in your theme and menu text still work; tokens inside the values put into that text no longer do, including values taken from a module’s <code dir="auto">config</code>. No action needed; a mod that shows user text with <code dir="auto">setText()</code> can pass <code dir="auto">{ literal: true }</code> as the third argument. Thanks to AbdAlrahmanAlQaroot for the fix.</p>
+</li>
+<li>
 <p><strong>Message numbers above 9999 are no longer rounded in the message list.</strong> A format such as <code dir="auto">{msgNum:&#x3C;4.4}</code>, used by the <code dir="auto">luciano_blocktronics</code> theme, showed message 12345 as <code dir="auto">12350</code>. A precision without a type now leaves whole numbers as they are; numbers with a fraction are limited as before. No action needed. Thanks to ardazeybek-dev for the fix.</p>
 </li>
 <li>
