@@ -77,6 +77,12 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>A sign works in number formats for whole numbers.</strong> A format such as <code dir="auto">{n:+d}</code>, <code dir="auto">{n: d}</code> or <code dir="auto">{n:-6d}</code> was rejected, and the plain number came out without the sign or the width. It now gives <code dir="auto">+5</code>, <code dir="auto"> 5</code> and <code dir="auto">     5</code>. No action needed. Thanks to ardazeybek-dev for the fix.</p>
+</li>
+<li>
+<p><strong>EchoMail is sent to every uplink of an area, whether or not it has a <code dir="auto">nodes</code> entry</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1444">#1444</a>). An uplink named in an area but matched by no entry in <code dir="auto">scannerTossers.ftn_bso.nodes</code> was sent nothing, and nothing said so: the log reported the export and the relay as complete, and the messages were never offered to it again. It now gets the defaults of an empty entry: bare packets, no packet password. If you list an address in <code dir="auto">uplinks</code> that should not be sent mail, take it out. No other action needed. Thanks to baconlive for the fix.</p>
+</li>
+<li>
 <p><strong>Subjects, names and other user text are no longer read as tokens</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1268">#1268</a>). A <code dir="auto">{XX}</code> token or a pipe MCI code such as <code dir="auto">|UN</code> in a message subject, user name, file name, BBS list entry, rumor or ActivityPub name could be replaced when shown, so <code dir="auto">Hi {UN}</code> showed each reader their own name. Views and info formats now show them as written; pipe colour codes work as before. Node messages, page notices, sysop chat and string list items still expand pipe MCI codes. Tokens in your theme and menu text still work; tokens inside the values put into that text no longer do, including values taken from a module’s <code dir="auto">config</code>. No action needed; a mod that shows user text with <code dir="auto">setText()</code> can pass <code dir="auto">{ literal: true }</code> as the third argument. Thanks to AbdAlrahmanAlQaroot for the fix.</p>
 </li>
 <li>
