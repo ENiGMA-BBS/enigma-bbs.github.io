@@ -77,6 +77,12 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>NetMail can be passed on for points and downlinks</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1463">#1463</a>). The tosser only took NetMail for the board itself: what others wrote to a point stayed in the board, and what a point wrote to another system was handed to a local user with the addressee’s name, or failed the packet. With <code dir="auto">routeNetMail</code> on a <code dir="auto">nodes</code> entry, NetMail from that node is passed on through <code dir="auto">netMail.routes</code>, and NetMail for it, a point of the board or a downlink, is passed on to it directly, whoever sent it. <code dir="auto">true</code> takes it from any inbound, <code dir="auto">"secure"</code> only from a password-protected session or with the node’s <code dir="auto">packetPassword</code>. The message leaves as it arrived, byte for byte, with the board’s <code dir="auto">Via</code> line added, and is not stored. <strong>NetMail for another system is no longer delivered to a local user:</strong> without <code dir="auto">routeNetMail</code> it is refused with a warning, and a copy of the packet is kept in the reject directory. See <a href="/messageareas/netmail/#netmail-in-transit-points-and-downlinks">NetMail In Transit</a>. Thanks to baconlive for this.</p>
+</li>
+<li>
+<p><strong>The <code dir="auto">Via</code> line of exported NetMail has real seconds, and comes last.</strong> Its time was written with hundredths of a second where FTS-4009 wants seconds, so 17:41:10 could read <code dir="auto">174112</code>. The board’s own NetMail also had its <code dir="auto">Via</code> line among the kludges at the top of the message; it is now after the origin line, where FTS-4009 puts it and where every later system adds its own. Thanks to baconlive for this.</p>
+</li>
+<li>
 <p><strong>An error after an archiver run is no longer lost</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1470">#1470</a>). The end of an archiver run is often reported from inside the terminal library’s native code, where Node.js drops an exception instead of raising it. An error thrown while handling the result, such as a bug in an upload or FTN import step, was lost without a trace, and that step never finished. The result is now handled outside that native code, so such an error is raised and logged like any other. No action needed.</p>
 </li>
 <li>
