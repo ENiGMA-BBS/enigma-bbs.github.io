@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>An error after an archiver run is no longer lost</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1470">#1470</a>). The end of an archiver run is often reported from inside the terminal library’s native code, where Node.js drops an exception instead of raising it. An error thrown while handling the result, such as a bug in an upload or FTN import step, was lost without a trace, and that step never finished. The result is now handled outside that native code, so such an error is raised and logged like any other. No action needed.</p>
+</li>
+<li>
 <p><strong>The websocket library is updated to fix denial-of-service flaws.</strong> <code dir="auto">ws</code>, used by the WebSocket login server (the web terminal and other WebSocket clients), is now at least 8.23.4. Versions before it, including the 8.23.0 that 0.7.0 shipped with, could be stalled, crashed or made to use too much memory by crafted WebSocket frames, before any login (upstream advisories <a href="https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr">GHSA-w7p6-25gg-jppr</a>, <a href="https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234">GHSA-rx28-c24h-x234</a> and <a href="https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525">GHSA-25qv-j4h4-x525</a>; a fourth, <a href="https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w">GHSA-8862-65x6-997w</a>, needs WebSocket compression, which ENiGMA½ does not turn on). Run <code dir="auto">npm ci</code> (or <code dir="auto">npm install</code>) after updating; the Docker image picks it up when rebuilt.</p>
 </li>
 <li>
