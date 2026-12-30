@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>BinkP no longer sends an empty data frame after each file</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1479">#1479</a>). Every file ENiGMA½ sent ended with an extra, empty data frame. FTS-1026 calls it obsolete and says it should not be sent, and some mailers, clrghouz among them, did not expect it. A file now ends with its last data frame, as binkd sends it. An empty file is still sent as a single empty frame, again as binkd does, and is no longer compressed. Files from older ENiGMA½ versions, which still send the frame, are received as before. No action needed.</p>
+</li>
+<li>
 <p><strong>An error after a door, file transfer or scheduled event program exits is no longer lost</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1473">#1473</a>). As with archivers (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1470">#1470</a>), the end of a door, its pre-command, an external file transfer protocol such as <code dir="auto">sz</code> or <code dir="auto">rz</code>, or an <code dir="auto">@execute</code> scheduled event is often reported from inside the terminal library’s native code, where Node.js drops an exception instead of raising it. An error thrown while handling that exit was lost without a trace, and whatever came next never happened: the caller could be left stuck after a door or a transfer, or the end of a scheduled event only partly recorded. The exit is now handled outside that native code, so such an error is raised and logged like any other. No action needed.</p>
 </li>
 <li>
