@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>The websocket library is updated to fix denial-of-service flaws.</strong> <code dir="auto">ws</code>, used by the WebSocket login server (the web terminal and other WebSocket clients), is now at least 8.23.4. Versions before it, including the 8.23.0 that 0.7.0 shipped with, could be stalled, crashed or made to use too much memory by crafted WebSocket frames, before any login (upstream advisories <a href="https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr">GHSA-w7p6-25gg-jppr</a>, <a href="https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234">GHSA-rx28-c24h-x234</a> and <a href="https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525">GHSA-25qv-j4h4-x525</a>; a fourth, <a href="https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w">GHSA-8862-65x6-997w</a>, needs WebSocket compression, which ENiGMA½ does not turn on). Run <code dir="auto">npm ci</code> (or <code dir="auto">npm install</code>) after updating; the Docker image picks it up when rebuilt.</p>
+</li>
+<li>
 <p><strong>A sign works in number formats for whole numbers.</strong> A format such as <code dir="auto">{n:+d}</code>, <code dir="auto">{n: d}</code> or <code dir="auto">{n:-6d}</code> was rejected, and the plain number came out without the sign or the width. It now gives <code dir="auto">+5</code>, <code dir="auto"> 5</code> and <code dir="auto">     5</code>. No action needed. Thanks to ardazeybek-dev for the fix.</p>
 </li>
 <li>
