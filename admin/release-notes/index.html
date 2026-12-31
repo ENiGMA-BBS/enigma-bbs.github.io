@@ -77,6 +77,9 @@
 <p><em>Merged since the last release: on <code dir="auto">master</code> now, and in the next release.</em></p>
 <ul>
 <li>
+<p><strong>An FTN message area can have links that are not in the configuration</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/752">#752</a>). Groundwork for the AreaFix server: a node that subscribes to an area itself will be recorded in a new table of the system database, not in <code dir="auto">config.hjson</code>, and exports, the relay and <code dir="auto">SEEN-BY</code> now read an area’s configured <code dir="auto">uplinks</code> together with the nodes subscribed to it. Nothing writes to that table yet, so nothing changes for an existing board. <code dir="auto">oputil mb subs list</code>, <code dir="auto">subs rm</code> and <code dir="auto">subs prune</code> show and remove subscriptions, and the startup log counts them. See “Links held in the database” in the FTN message area documentation. No action needed. Thanks to baconlive for this.</p>
+</li>
+<li>
 <p><strong>BinkP no longer sends an empty data frame after each file</strong> (<a href="https://github.com/NuSkooler/enigma-bbs/issues/1479">#1479</a>). Every file ENiGMA½ sent ended with an extra, empty data frame. FTS-1026 calls it obsolete and says it should not be sent, and some mailers, clrghouz among them, did not expect it. A file now ends with its last data frame, as binkd sends it. An empty file is still sent as a single empty frame, again as binkd does, and is no longer compressed. Files from older ENiGMA½ versions, which still send the frame, are received as before. No action needed.</p>
 </li>
 <li>
